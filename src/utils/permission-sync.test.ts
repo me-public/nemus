@@ -427,12 +427,16 @@ describe('installWorkspaceSkills', () => {
     expect(() => installWorkspaceSkills(targetDir)).not.toThrow();
   });
 
-  it('removes the retired snapshot skills left by older versions', () => {
-    const retired = path.join(tmpDir, 'snapshot-save');
-    fs.mkdirSync(retired);
+  it('removes a retired snapshot skill we installed, but not a user skill of the same name', () => {
+    const ours = path.join(tmpDir, 'snapshot-save', 'SKILL.md');
+    const users = path.join(tmpDir, 'snapshot-list', 'SKILL.md');
+    for (const file of [ours, users]) fs.mkdirSync(path.dirname(file));
+    fs.writeFileSync(ours, 'nemus history');
+    fs.writeFileSync(users, 'my own skill');
 
     installWorkspaceSkills(tmpDir);
-    expect(fs.existsSync(retired)).toBe(false);
+    expect(fs.existsSync(ours)).toBe(false);
+    expect(fs.existsSync(users)).toBe(true);
   });
 
   it('is idempotent — installing twice does not throw', () => {

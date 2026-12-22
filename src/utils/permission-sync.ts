@@ -446,7 +446,8 @@ export function installWorkspaceSkills(skillsDir?: string): void {
   for (const targetBase of targetDirs) {
     // Shipped by older versions; they call a command that no longer exists.
     for (const retired of ['snapshot-save', 'snapshot-list']) {
-      fs.rmSync(path.join(targetBase, retired), { recursive: true, force: true });
+      const file = path.join(targetBase, retired, 'SKILL.md');
+      if (fs.existsSync(file) && fs.readFileSync(file, 'utf-8').includes('nemus history')) fs.rmSync(file);
     }
 
     let installed = 0;
