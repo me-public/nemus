@@ -1,6 +1,7 @@
 import { Command } from 'commander';
 import { listWorkspaces } from './workspace-meta';
 import { promptWorkspaceSelection } from './prompts';
+import { confirm } from './prompt';
 
 export interface GlobalOpts {
   forceRefresh: boolean;
@@ -43,4 +44,23 @@ export async function resolveWorkspace(name?: string): Promise<string> {
  */
 export function parseList(value: string): string[] {
   return value.split(',').map(s => s.trim()).filter(Boolean);
+}
+
+/**
+ * For `--repos` names that only matched approximately: ask in a terminal,
+ * otherwise throw, so a script or agent never clones a guess.
+ */
+export async function confirmInexactRepos(
+  resolved: Array<{ input: string; repo: { name: string }; exact: boolean }>,
+  yes: boolean,
+): Promise<void> {
+  for (const { input, repo, exact } of resolved) {
+    if (exact) continue;
+    if (yes || !process.stdin.isTTY) {
+      throw new Error(`Repository "${input}" not found. Did you mean "${repo.name}"?`);
+    }
+    if (!(await confirm({ message: `Repository "${input}" not found. Use "${repo.name}"?`, default: false }))) {
+      throw new Error(`Repository "${input}" not found`);
+    }
+  }
 }
