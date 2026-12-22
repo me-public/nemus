@@ -15,6 +15,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   ever wrote the history file, so the command was always empty, and the skills
   only ran that command. Use `nemus lock` to record a workspace's exact state.
 
+## [0.18.0] - 2026-12-22
+
+### Changed
+
+- **An inexact repo name is no longer replaced by the closest match.** With
+  `--yes`, without a terminal, or over MCP, `create` and `update` now fail and
+  suggest the match (`Did you mean "api"?`) instead of cloning it. In a terminal
+  they ask first. Scripts that relied on partial names need the full name.
+
 ## [0.17.1] - 2026-09-09
 
 ### Fixed
