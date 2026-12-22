@@ -76,7 +76,7 @@ nemus -- "add idempotency keys to the payments flow"         # let an agent work
 
 - 🌳 **Workspaces** — group repos, clone them all in parallel, jump in.
 - 🔁 **Operate in bulk** — status, sync, diff, run, branch across every repo.
-- 📦 **Suites & snapshots** — save reusable repo collections and exact states.
+- 📦 **Suites & lockfiles** — save reusable repo collections and exact states.
 - 🤖 **Agent-native** — first-class integration with multiple coding agents
   (Claude Code, pi, OpenCode, Codex, Gemini) via context files, skills, and an MCP server.
 - 🩺 **Healthy by default** — health checks, dependency analysis, retries.
@@ -242,13 +242,11 @@ nemus suite export my-suite -o my-suite.json
 nemus suite import my-suite.json
 ```
 
-### Branches & snapshots
+### Branches
 
 ```bash
 nemus branch switch           # (sb) switch every repo to a branch
 nemus branch create ws feature/new-thing   # (bc)
-nemus snapshot save ws        # (ss) capture exact branches/commits/dirty state
-nemus snapshot restore <id>   # (sr)
 ```
 
 ### Reflect — improve your setup over time

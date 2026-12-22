@@ -444,6 +444,12 @@ export function installWorkspaceSkills(skillsDir?: string): void {
   const skillDirs = entries.filter(e => e.isDirectory() && fs.existsSync(path.join(sourceDir, e.name, 'SKILL.md')));
 
   for (const targetBase of targetDirs) {
+    // Shipped by older versions; they call a command that no longer exists.
+    for (const retired of ['snapshot-save', 'snapshot-list']) {
+      const file = path.join(targetBase, retired, 'SKILL.md');
+      if (fs.existsSync(file) && fs.readFileSync(file, 'utf-8').includes('nemus history')) fs.rmSync(file);
+    }
+
     let installed = 0;
 
     // Install flat .md files as <name>/SKILL.md

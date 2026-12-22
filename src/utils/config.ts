@@ -190,7 +190,6 @@ const initialConfig = getUserConfig();
 export const WORKSPACES_DIR =
   process.env.NEMUS_DIR || process.env.WORKSPACE_MANAGER_DIR || initialConfig.workspacesDir;
 export const CACHE_DIR = CACHE_DIR_RESOLVED;
-export const HISTORY_FILE = path.join(CACHE_DIR, 'history.jsonl');
 export const SUITES_FILE = path.join(CACHE_DIR, 'suites.json');
 export const META_FILENAME = '.workspace-meta.json';
 export const CONFIG_PATH = CONFIG_FILE;
@@ -210,7 +209,6 @@ export const CLONE_MAX_BUFFER = 64 * 1024 * 1024; // 64 MB
 export const config = {
   workspacesDir: WORKSPACES_DIR,
   cacheDir: CACHE_DIR,
-  historyFile: HISTORY_FILE,
   suitesFile: SUITES_FILE,
   metaFilename: META_FILENAME,
 };

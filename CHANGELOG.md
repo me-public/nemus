@@ -7,6 +7,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.19.0] - 2026-12-22
+
+### Removed
+
+- **`nemus history` and the `snapshot-save` / `snapshot-list` skills.** Nothing
+  ever wrote the history file, so the command was always empty, and the skills
+  only ran that command. Use `nemus lock` to record a workspace's exact state.
+
 ## [0.18.0] - 2026-12-22
 
 ### Changed
