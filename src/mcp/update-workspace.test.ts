@@ -94,7 +94,7 @@ describe('handleUpdateWorkspace — suffix logic', () => {
   }
 
   it('refuses an inexact repo name and suggests the match', async () => {
-    await createWorkspace('ws1', ['melio-db']);
+    await createWorkspace('ws1', ['acme-db']);
     await expect(handleUpdateWorkspace('ws1', ['other-org/payments-service']))
       .rejects.toThrow('did you mean "payments-service"?');
     expect(mockCloneRepositories).not.toHaveBeenCalled();
