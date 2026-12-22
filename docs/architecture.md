@@ -21,8 +21,8 @@ parent command with subcommands. The multi-agent TUI lives in
 `src/commands/dashboard/` and `src/cli/dashboard/` (Ink/React).
 
 Notable commands: `create`, `list`, `update`, `delete`, `sync`, `status`, `diff`,
-`run`, `go`, `doctor`, `branch`, `suite`, `snapshot` (via cache/meta), `cleanup`,
-`remove-repo`, `history`, `sessions`, `analyze-deps`, `generate-docs`, `configure`,
+`run`, `go`, `doctor`, `branch`, `suite`, `cleanup`,
+`remove-repo`, `sessions`, `analyze-deps`, `generate-docs`, `configure`,
 `migrate`, `report-bug`.
 
 ## Utilities (`src/utils/`)

@@ -427,6 +427,14 @@ describe('installWorkspaceSkills', () => {
     expect(() => installWorkspaceSkills(targetDir)).not.toThrow();
   });
 
+  it('removes the retired snapshot skills left by older versions', () => {
+    const retired = path.join(tmpDir, 'snapshot-save');
+    fs.mkdirSync(retired);
+
+    installWorkspaceSkills(tmpDir);
+    expect(fs.existsSync(retired)).toBe(false);
+  });
+
   it('is idempotent — installing twice does not throw', () => {
     const targetDir = path.join(tmpDir, 'skills');
     fs.mkdirSync(targetDir, { recursive: true });
