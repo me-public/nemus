@@ -11,7 +11,7 @@ import { logInfo, logSuccess, logError, logStep } from '../utils/logger';
 import { colorize } from '../utils/colors';
 import { printBanner } from '../utils/banner';
 import { validateWorkspaceName, checkWorkspaceExists, sanitizeWorkspaceName, resolveWorkspaceNameConflict } from '../utils/validation';
-import { getGlobalOpts, parseList, confirmInexactRepos } from '../utils/command-helpers';
+import { getGlobalOpts, parseList } from '../utils/command-helpers';
 import { resolveRepoSpecs } from '../utils/repo-resolver';
 
 export function registerCreateCommand(parent: Command) {
@@ -88,11 +88,17 @@ async function handleCreate(opts: {
         process.exit(1);
       }
 
+      // Warn about fuzzy-resolved names so the user knows what was used
+      for (const r of resolved) {
+        if (!r.exact) {
+          logInfo(`Repo "${r.input}" not found exactly — using "${colorize(r.repo.name, 'cyan')}" (best match)`);
+        }
+      }
+
       if (notFound.length > 0) {
         logError(`Repositories not found: ${notFound.join(', ')}`);
         process.exit(1);
       }
-      await confirmInexactRepos(resolved, opts.yes);
 
       selectedEntries = resolved.map(r => ({ repo: r.repo, directoryName: r.directoryName }));
     } else {
