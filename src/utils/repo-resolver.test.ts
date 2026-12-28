@@ -311,3 +311,20 @@ describe('resolveRepoSpecs', () => {
     expect(notFound).toEqual(['totally-not-a-repo']);
   });
 });
+
+describe('fuzzyFindRepo — owner/repo input', () => {
+  const owned = ['api', 'api-gateway', 'payments'].map(name => ({ name, owner: { login: 'acme' } }));
+
+  it('finds nothing for another owner', () => {
+    expect(fuzzyFindRepo('other-org/payments', owned)).toBeNull();
+  });
+
+  it('matches the exact repo for the right owner', () => {
+    expect(fuzzyFindRepo('acme/api-gateway', owned)).toMatchObject({ repo: { name: 'api-gateway' }, exact: true });
+  });
+
+  it('still tolerates a typo in the repo name', () => {
+    expect(fuzzyFindRepo('acme/paymetns', owned)?.repo.name).toBe('payments');
+    expect(fuzzyFindRepo('paymetns', owned)?.repo.name).toBe('payments');
+  });
+});

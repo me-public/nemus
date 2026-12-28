@@ -243,6 +243,7 @@ export async function handleUpdateWorkspace(workspace: string, repos: Array<stri
     const repoEntries: Array<{ repo: typeof allRepos[0]; directoryName: string }> = [];
     const notFound: string[] = [];
     const alreadyExists: string[] = [];
+    const fuzzyMatched: Array<{ requested: string; resolved: string }> = [];
 
     for (const repoInput of repos) {
       const repoName = typeof repoInput === 'string' ? repoInput : repoInput.name;
@@ -255,8 +256,7 @@ export async function handleUpdateWorkspace(workspace: string, repos: Array<stri
       }
       const found = resolved[0].repo;
       if (!resolved[0].exact) {
-        notFound.push(`${repoName} (did you mean "${found.name}"?)`);
-        continue;
+        fuzzyMatched.push({ requested: repoName, resolved: found.name });
       }
 
       if (suffix && !/^[a-zA-Z0-9_-]+$/.test(suffix)) {
@@ -335,6 +335,7 @@ export async function handleUpdateWorkspace(workspace: string, repos: Array<stri
       },
       alreadyExists: alreadyExists.length > 0 ? alreadyExists : undefined,
       notFound: notFound.length > 0 ? notFound : undefined,
+      fuzzyMatched: fuzzyMatched.length > 0 ? fuzzyMatched : undefined,
     };
   });
 }
@@ -383,9 +384,10 @@ export async function handleCreateWorkspace(workspace: string, repos: string[]) 
 
     const { resolved, notFound: missing } = resolveRepoNames(repos, allRepos);
     notFound.push(...missing);
+    const fuzzyMatched: Array<{ requested: string; resolved: string }> = [];
     for (const r of resolved) {
-      if (r.exact) repoEntries.push({ repo: r.repo, directoryName: r.repo.name });
-      else notFound.push(`${r.input} (did you mean "${r.repo.name}"?)`);
+      repoEntries.push({ repo: r.repo, directoryName: r.repo.name });
+      if (!r.exact) fuzzyMatched.push({ requested: r.input, resolved: r.repo.name });
     }
 
     if (repoEntries.length === 0) {
@@ -436,6 +438,7 @@ export async function handleCreateWorkspace(workspace: string, repos: string[]) 
         failed: failed.length,
       },
       notFound: notFound.length > 0 ? notFound : undefined,
+      fuzzyMatched: fuzzyMatched.length > 0 ? fuzzyMatched : undefined,
     };
   });
 }

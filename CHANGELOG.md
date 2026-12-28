@@ -7,6 +7,18 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.18.1] - 2026-12-23
+
+### Changed
+
+- **Typos in repo names work again.** 0.18.0 refused any inexact name; `create`,
+  `update` and MCP are back to using the closest match, with a warning.
+
+### Fixed
+
+- **A repo from another owner is never matched.** With `owner/repo`, the owner must
+  match the configured organization, and only the repo name is matched loosely.
+
 ## [0.18.0] - 2026-12-22
 
 ### Changed

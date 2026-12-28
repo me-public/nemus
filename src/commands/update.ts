@@ -9,7 +9,7 @@ import { loadMetadata, saveMetadata, listWorkspaces } from '../utils/workspace-m
 import { generateClaudeContext } from '../utils/claude-integration';
 import { logInfo, logSuccess, logError, logStep, logWarning } from '../utils/logger';
 import { colorize } from '../utils/colors';
-import { getGlobalOpts, resolveWorkspace, parseList, confirmInexactRepos } from '../utils/command-helpers';
+import { getGlobalOpts, resolveWorkspace, parseList } from '../utils/command-helpers';
 import { resolveRepoSpecs } from '../utils/repo-resolver';
 
 export function registerUpdateCommand(parent: Command) {
@@ -96,6 +96,11 @@ async function handleUpdate(opts: {
         process.exit(1);
       }
 
+      // Warn about fuzzy-resolved names
+      for (const r of resolved) {
+        if (!r.exact) logWarning(`Repo "${r.input}" not found exactly — using "${r.repo.name}" (best match)`);
+      }
+
       const duplicates = resolved.filter(r => existingDirSet.has(r.directoryName));
       selectedEntries = resolved
         .filter(r => !existingDirSet.has(r.directoryName))
@@ -108,7 +113,6 @@ async function handleUpdate(opts: {
         logError(`Repositories not found: ${notFound.join(', ')}`);
         process.exit(1);
       }
-      await confirmInexactRepos(resolved, opts.yes);
     } else {
       console.log(`\n${allRepos.length} repositories available to add\n`);
       selectedEntries = await promptRepositorySelection(allRepos, existingDirectoryNames);

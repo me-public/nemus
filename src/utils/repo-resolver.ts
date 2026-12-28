@@ -167,10 +167,16 @@ function scoreMatch(originalInput: string, originalRepo: string): number {
  * @param allRepos Full list of available repositories (must have a `.name` string field).
  * @returns        The best match and its score, or `null` if no match is good enough.
  */
-export function fuzzyFindRepo<T extends { name: string }>(
+export function fuzzyFindRepo<T extends { name: string; owner?: { login: string } }>(
   input: string,
   allRepos: T[],
 ): FuzzyMatch<T> | null {
+  // "owner/repo": the owner must match, only the repo name is fuzzy.
+  const [name, owner] = input.split('/').reverse();
+  if (owner) {
+    input = name;
+    allRepos = allRepos.filter(r => r.owner?.login.toLowerCase() === owner.trim().toLowerCase());
+  }
   if (!input || allRepos.length === 0) return null;
   // Inputs like "_", "-", or "   " normalise to ""; String#includes('') is
   // always true, so they would match every repo. Reject them early.
@@ -196,7 +202,7 @@ export function fuzzyFindRepo<T extends { name: string }>(
  *  - `resolved`: array of `{ input, repo, exact }` for each successfully matched name
  *  - `notFound`:  array of input strings that had no good match
  */
-export function resolveRepoNames<T extends { name: string }>(
+export function resolveRepoNames<T extends { name: string; owner?: { login: string } }>(
   inputs: string[],
   allRepos: T[],
 ): { resolved: Array<{ input: string; repo: T; exact: boolean }>; notFound: string[] } {
@@ -260,7 +266,7 @@ export function parseRepoSpec(spec: string): RepoSpec {
  * this dedupes by the final **directory name**, so the same repo can appear
  * multiple times under different suffixes.
  */
-export function resolveRepoSpecs<T extends { name: string }>(
+export function resolveRepoSpecs<T extends { name: string; owner?: { login: string } }>(
   inputs: string[],
   allRepos: T[],
 ): {
