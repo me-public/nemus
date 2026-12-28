@@ -30,7 +30,7 @@ Key ideas an LLM should know:
   isolation matters more than shared object storage.
 - Core verbs operate across **all** repos in a workspace: `create`, `sync`, `status`,
   `diff`, `run`, `branch`, plus **suites** (reusable repo collections) and
-  **snapshots** (exact saved states).
+  **lockfiles** (exact saved states).
 - **Agent-native**: `nemus configure` wires up a coding agent; `nemus -- "<prompt>"`
   runs a task; **investigate-first** creates an empty workspace and lets the agent
   discover and add the repos it needs.

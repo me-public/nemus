@@ -1,7 +1,7 @@
 ---
 name: nemus
-description: Manage multi-repo development workspaces — create, sync, branch, diff, clone, archive, analyze dependencies, run commands across repos, check status, clean up, delete, list org repos, search repos, list suites, remove repo, cache, suite management, sessions, history, generate docs, configure, MCP server, AI prompt. Use when working with workspaces, repos, branches, git operations across multiple repos, or the `nemus` CLI tool. NEVER use `git clone` directly — always use `nemus update` to add repos and `nemus create` to create workspaces.
-bashPattern: "\\bnemus\\s+(create|list|update|delete|prune|sync|status|diff|run|go|doctor|analyze-deps|reflect|retro|history|cleanup|remove-repo|archive|sessions|save-context|ctx|generate-docs|configure|config|configure-claude|ghq-status|completion|tui|dashboard|dash|branch|suite|cache|mcp|--)\\b"
+description: Manage multi-repo development workspaces — create, sync, branch, diff, clone, archive, analyze dependencies, run commands across repos, check status, clean up, delete, list org repos, search repos, list suites, remove repo, cache, suite management, sessions, generate docs, configure, MCP server, AI prompt. Use when working with workspaces, repos, branches, git operations across multiple repos, or the `nemus` CLI tool. NEVER use `git clone` directly — always use `nemus update` to add repos and `nemus create` to create workspaces.
+bashPattern: "\\bnemus\\s+(create|list|update|delete|prune|sync|status|diff|run|go|doctor|analyze-deps|reflect|retro|cleanup|remove-repo|archive|sessions|save-context|ctx|generate-docs|configure|config|configure-claude|ghq-status|completion|tui|dashboard|dash|branch|suite|cache|mcp|--)\\b"
 ---
 
 # Nemus
@@ -95,13 +95,12 @@ commit; it holds no secrets (only what `git remote -v` exposes).
 | Refresh repo cache | [update-cache](references/update-cache.md) | `nemus cache refresh` |
 | Clear cache | [cache-clear](references/cache-clear.md) | `nemus cache clear` |
 
-### Sessions & History
+### Sessions
 
 | Intent | Reference | CLI | Alias |
 |---|---|---|---|
 | Resume Claude session | [sessions](references/sessions.md) | `nemus sessions` | `ses` |
 | Agent management dashboard | [dashboard](references/dashboard.md) | `nemus dashboard` | `dash` |
-| View operation history | [history](references/history.md) | `nemus history` | `h` |
 | Save progress/context to a workspace | [save-context](references/save-context.md) | `nemus save-context` | `ctx` |
 | Retrospective on recent sessions | [reflect](references/reflect.md) | `nemus reflect` | `retro` |
 
