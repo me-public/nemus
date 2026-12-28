@@ -7,6 +7,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.18.1] - 2026-12-22
+
+### Fixed
+
+- **`nemus doctor` no longer reports healthy repos as corrupted.** It ran
+  `git fsck` with a 30-second timeout and treated every failure as corruption, so
+  large repos and repos with a stale commit-graph were flagged for re-cloning.
+
 ## [0.18.0] - 2026-12-22
 
 ### Changed

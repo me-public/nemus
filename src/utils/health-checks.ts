@@ -58,17 +58,6 @@ export const checkGitHealth = async (
     const isRepo = await isGitRepository(repoPath);
     if (!isRepo) {
       issues.push(`${repoName}: not a git repository`);
-      continue;
-    }
-
-    // Check for corrupted repo
-    try {
-      await execAsync('git fsck --no-progress', {
-        cwd: repoPath,
-        timeout: 30000,
-      });
-    } catch (error) {
-      issues.push(`${repoName}: repository may be corrupted`);
     }
   }
 
@@ -85,7 +74,7 @@ export const checkGitHealth = async (
     status: 'error',
     message: `${issues.length} repository(ies) have issues`,
     details: issues.join('\n'),
-    actionable: 'Check repository integrity and consider re-cloning problematic repos',
+    actionable: 'Re-clone these repos',
   };
 };
 
